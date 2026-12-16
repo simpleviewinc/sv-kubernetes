@@ -6,7 +6,7 @@ Start an application from an application located in your /applications/ folder.
 * The deployments have access to custom SV values to ease the building of deployments. See the [docs](https://github.com/simpleviewinc/sv-kubernetes/) for more info.
 * Pass `--build` in order to also build all containers. The `--build` must come after the `env`, otherwise it will be interpretted as a helm argument.
 * Pass `--alias` in order to override the deployment name.
-* Pass `--preview-slug` to mark the release as a preview and set `sv.previewSlug`. It must come before Helm arguments such as `--wait`. Without it, `sv.isPreview` is false.
+* Pass `--preview-slug <hash8>` to mark the release as a preview and set `sv.previewSlug`. The value is the 8-character hex preview id (`md5(JSON.stringify({ remote, branch })).slice(0, 8)`), not the branch slug. Optionally pass `--preview-branch-slug` for the human segment from `preview/<env>/<slug>` (app allowlists). Both must come before Helm arguments such as `--wait`. Without `--preview-slug`, `sv.isPreview` is false.
 * Pass `--alias-image` in order to override the Docker image name.
 * Pass `--push` in order to push the built containers up to your designated docker registry, specified by `dockerBase` in `settings.yaml`.
 * Pass `--build-arg` in order to pass build-args to the Dockerfile during the build process. Pass multiple times for multiple values.
