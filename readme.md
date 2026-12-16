@@ -201,7 +201,7 @@ The `.Values.sv` exposes values which can be utilized in application templates.
 	* tag - When loading in non-local environments the tag for containers is `env`. On local it's just `local`. In pull requests it is `pull-NUM`. Preview releases use `p<env>-<hash8>`. Best practice is to utilize `{{ .Values.sv.tag}}` to get the value of the tag in all environments.
 	* isPreview - `true` when `sv start` was given `--preview-id` (or deprecated `--preview-slug`), otherwise `false`. Use this instead of matching the image tag.
 	* previewId - The 8-hex preview id from `--preview-id` (`md5` of `{ remote, branch }`). Set only for a preview release. Alias form is `<repo>-a-<hash8>`.
-	* previewBranchSlug - Optional human slug from the `preview/<env>/<slug>` branch. Apps may use it for allowlists; hosts and Helm release names use `previewId`.
+	* previewBranchSlug - Optional human slug from the `preview/<env>/<slug>` branch. Apps may use it for allowlists; hosts and Helm release names use `previewId`. When `--build` is used with `--preview-id`, `sv start` also passes `IS_PREVIEW`, `PREVIEW_ID`, and `PREVIEW_BRANCH_SLUG` as Docker build-args so static SPA images can bake the same values.
 	* dockerRegistry - The dockerRegistry prefix will be set to either `""` or `settings.dockerBase/` to allow you to prefix your image urls in all envs.
 	* secretsChecksum - A hash of the primary secrets file, recommended to add `secretsChecksum: "{{ .Values.sv.secretsChecksum }}"` in the `annotations` in a deployment that consumes secrets.
 	* secretsEnvChecksum - A hash of the env-specific secrets file, recommended to add `secretsEnvChecksum: "{{ .Values.sv.secretsEnvChecksum }}"` in the `annotations` in a deployment that consumes secrets.

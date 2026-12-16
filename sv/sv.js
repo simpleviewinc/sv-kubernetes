@@ -332,6 +332,15 @@ scripts.start = async function(args) {
 			`--env ${env}`
 		];
 
+		// Preview SPA/static images need these at bake time (hostname no longer carries the client id).
+		if (previewId !== undefined) {
+			buildArgs.push(`--build-arg IS_PREVIEW=true`);
+			buildArgs.push(`--build-arg PREVIEW_ID=${previewId}`);
+			if (previewBranchSlug !== undefined) {
+				buildArgs.push(`--build-arg PREVIEW_BRANCH_SLUG=${previewBranchSlug}`);
+			}
+		}
+
 		if (flags["build-arg"] !== undefined) {
 			buildArgs.push(...mapBuildArgs(flags["build-arg"]));
 		}
