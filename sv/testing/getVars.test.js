@@ -171,25 +171,25 @@ describe("deploy/getVars", function() {
 				assert.strictEqual(vars.isPreview, true);
 				assert.strictEqual(vars.isPull, false);
 				assert.strictEqual(vars.previewBranchSlug, "client-scaling");
-				assert.strictEqual(vars.previewSlug, branchHash);
+				assert.strictEqual(vars.previewId, branchHash);
 				assert.strictEqual(vars.aliasName, `apex-a-${branchHash}`);
 				assert.strictEqual(vars.aliasFlag, `--alias apex-a-${branchHash}`);
 				assert.strictEqual(vars.tagFlag, `--tag ${want.tag.replace(hash, branchHash)}`);
 				assert.strictEqual(
 					vars.previewFlag,
-					`--preview-slug ${branchHash} --preview-branch-slug client-scaling`
+					`--preview-id ${branchHash} --preview-branch-slug client-scaling`
 				);
 			});
 		}
 
 		it("uses the golden hash for preview/dev/client-scaling", function() {
 			const vars = deploy("preview/dev/client-scaling");
-			assert.strictEqual(vars.previewSlug, "04d8b798");
+			assert.strictEqual(vars.previewId, "04d8b798");
 			assert.strictEqual(vars.aliasFlag, "--alias apex-a-04d8b798");
 			assert.strictEqual(vars.tagFlag, "--tag pdev-04d8b798");
 			assert.strictEqual(
 				vars.previewFlag,
-				"--preview-slug 04d8b798 --preview-branch-slug client-scaling"
+				"--preview-id 04d8b798 --preview-branch-slug client-scaling"
 			);
 		});
 
@@ -216,7 +216,7 @@ describe("deploy/getVars", function() {
 			assert.ok(vars.aliasName.length <= 53);
 			assert.strictEqual(
 				vars.previewFlag,
-				`--preview-slug ${branchHash} --preview-branch-slug ${"a".repeat(45)}`
+				`--preview-id ${branchHash} --preview-branch-slug ${"a".repeat(45)}`
 			);
 		});
 
@@ -235,7 +235,7 @@ describe("deploy/getVars", function() {
 				assert.strictEqual(vars.tagFlag, `--tag ${want.tagPrefix}-${branchHash}`, branch);
 				assert.strictEqual(
 					vars.previewFlag,
-					`--preview-slug ${branchHash} --preview-branch-slug client-scaling`,
+					`--preview-id ${branchHash} --preview-branch-slug client-scaling`,
 					branch
 				);
 			}
@@ -247,7 +247,7 @@ describe("deploy/getVars", function() {
 			assert.strictEqual(vars.tagFlag, "--tag pdev-04d8b798");
 			assert.strictEqual(
 				vars.previewFlag,
-				"--preview-slug 04d8b798 --preview-branch-slug client-scaling"
+				"--preview-id 04d8b798 --preview-branch-slug client-scaling"
 			);
 		});
 
@@ -265,7 +265,7 @@ describe("deploy/getVars", function() {
 				assert.strictEqual(vars.tagFlag, `--tag ${want.tagPrefix}-${branchHash}`, branch);
 				assert.strictEqual(
 					vars.previewFlag,
-					`--preview-slug ${branchHash} --preview-branch-slug client-scaling`,
+					`--preview-id ${branchHash} --preview-branch-slug client-scaling`,
 					branch
 				);
 			}
@@ -288,7 +288,7 @@ describe("deploy/getVars", function() {
 		it("uses CIRCLE_PROJECT_USERNAME as the hash remote", function() {
 			const vars = deploy("preview/dev/client-scaling", { CIRCLE_PROJECT_USERNAME : "otherorg" });
 			const branchHash = previewHash("otherorg", "preview/dev/client-scaling");
-			assert.strictEqual(vars.previewSlug, branchHash);
+			assert.strictEqual(vars.previewId, branchHash);
 			assert.strictEqual(vars.previewRemote, "otherorg");
 			assert.strictEqual(vars.aliasFlag, `--alias apex-a-${branchHash}`);
 		});
@@ -299,7 +299,7 @@ describe("deploy/getVars", function() {
 				CIRCLE_PROJECT_USERNAME : "otherorg"
 			});
 			const branchHash = previewHash("forced", "preview/dev/client-scaling");
-			assert.strictEqual(vars.previewSlug, branchHash);
+			assert.strictEqual(vars.previewId, branchHash);
 			assert.strictEqual(vars.previewRemote, "forced");
 		});
 	});

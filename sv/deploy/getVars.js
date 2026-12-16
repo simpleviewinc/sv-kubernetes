@@ -56,19 +56,19 @@ if (isPreview && envs[branchName] === undefined) {
 }
 
 // Id is hash8 of { remote, branch }. Alias is <repo>-a-<hash8>. Tag stays p<env>-<hash8>.
-// Charts read sv.isPreview and sv.previewSlug; --preview-slug carries the hash id only.
-const previewSlug = isPreview ? previewHash(PREVIEW_REMOTE, BRANCH_NAME) : undefined;
-const previewName = isPreview ? previewTag(envs[branchName], previewSlug) : undefined;
+// Charts read sv.isPreview and sv.previewId; --preview-id carries the hash id only.
+const previewId = isPreview ? previewHash(PREVIEW_REMOTE, BRANCH_NAME) : undefined;
+const previewName = isPreview ? previewTag(envs[branchName], previewId) : undefined;
 const aliasName = isPull
 	? `${REPO_NAME}-pull-${prNumber}`
 	: isPreview
-		? previewAlias(REPO_NAME, previewSlug)
+		? previewAlias(REPO_NAME, previewId)
 		: REPO_NAME;
 const aliasFlag = isPull || isPreview ? `--alias ${aliasName}` : '';
 const tagFlag = isPull ? `--tag pull-${prNumber}` : isPreview ? `--tag ${previewName}` : '';
-// previewSlug is the hash id (hosts/URLs). previewBranchSlug stays the branch segment for app allowlists.
+// previewId is the hash (hosts/URLs). previewBranchSlug stays the branch segment for app allowlists.
 const previewFlag = isPreview
-	? `--preview-slug ${previewSlug} --preview-branch-slug ${previewBranchSlug}`
+	? `--preview-id ${previewId} --preview-branch-slug ${previewBranchSlug}`
 	: '';
 
 // Helm release names are limited to 53 characters. Hash aliases are fixed-length.
@@ -86,7 +86,7 @@ function getVars() {
 		isPreview,
 		previewEnv,
 		previewBranchSlug,
-		previewSlug,
+		previewId,
 		previewRemote: isPreview ? PREVIEW_REMOTE : undefined,
 		prNumber,
 		repoName: REPO_NAME,
